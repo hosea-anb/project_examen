@@ -1,0 +1,28 @@
+services:
+  oracle:
+    image: gvenzl/oracle-free:23-slim
+    environment:
+      ORACLE_PASSWORD: ${SYS_SECRET:?Lancez Demarrer.cmd}
+      APP_USER: EMSI
+      APP_USER_PASSWORD: ${APP_SECRET:?Lancez Demarrer.cmd}
+    volumes:
+      - donnees:/opt/oracle/oradata
+    healthcheck:
+      test: ["CMD", "healthcheck.sh"]
+      interval: 10s
+      timeout: 10s
+      retries: 60
+    restart: unless-stopped
+  web:
+    build: .
+    platform: linux/amd64
+    environment:
+      APP_SECRET: ${APP_SECRET:?Lancez Demarrer.cmd}
+    depends_on:
+      oracle:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8080:80"
+    restart: unless-stopped
+volumes:
+  donnees:
