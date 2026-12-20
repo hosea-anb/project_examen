@@ -1,32 +1,54 @@
 # EMSI Exams
 
-EMSI Exams permet à une équipe pédagogique de préparer les examens, de répartir les groupes dans les salles et de suivre les missions de surveillance.
+EMSI Exams aide une école à organiser ses sessions d’examens. L’équipe pédagogique peut préparer le planning, affecter les salles et les enseignants, puis suivre les confirmations de surveillance et les annulations.
 
-**[Essayer le planning sur GitHub Pages](https://hosea-anb.github.io/project_examen/)** · La démonstration utilise des données fictives. La connexion, les modifications et les données partagées nécessitent le serveur PHP et MariaDB.
+Les étudiants consultent les dates, les horaires et les salles de leurs épreuves. Les enseignants retrouvent leurs missions de surveillance et signalent leurs disponibilités. Les administrateurs gèrent les comptes et consultent le journal des opérations.
 
-## Utilisation
+## Installation locale sous Windows avec XAMPP
 
-- Les gestionnaires planifient les épreuves, consultent les alertes et suivent les annulations.
-- Les enseignants consultent leurs missions et indiquent leurs disponibilités.
-- Les étudiants retrouvent leurs épreuves et les salles attribuées.
-- Les administrateurs gèrent les comptes et consultent le journal des opérations.
+L’application utilise PHP avec PDO MySQL. Dans le panneau XAMPP, le service **MySQL** lance MariaDB. Le script fourni cible MariaDB 10.4. Les étapes ci-dessous supposent une installation locale de XAMPP dans `C:\xampp` avec PHP 8.2 et le compte de développement MySQL `root` sans mot de passe.
 
-## Installation locale
+### 1. Placer le projet dans le dossier web
 
-Prévoir PHP 8.2 avec PDO MySQL et MariaDB 10.4. Depuis la racine du dépôt, sur une instance locale de développement, procéder comme suit.
+1. Télécharger et extraire le projet.
+2. Copier le dossier qui contient `index.php`, `frontend` et `backend` dans `C:\xampp\htdocs` et le nommer `Examens`.
+3. Vérifier que le fichier d’entrée se trouve directement dans `C:\xampp\htdocs\Examens\index.php`.
 
-1. Démarrer MariaDB. Vérifier le port dans `backend/config/connexion.php` (3307 par défaut, modifiable avec `CAMPUS_PORT`). Adapter les identifiants localement sans publier de secret.
-2. Importer `database/base.sql` avec phpMyAdmin sur une instance sans base `campus_planning`. Ce script crée la base et les tables. Les migrations séparées concernent les anciennes installations.
-3. Exécuter `php scripts/initialiser.php` une fois. Conserver le mot de passe généré pour le compte `admin`.
-4. Lancer `php -S 127.0.0.1:8000` puis ouvrir [EMSI Exams en local](http://127.0.0.1:8000/).
+### 2. Démarrer Apache et MySQL
 
-## Organisation du dépôt
+Dans le panneau de contrôle XAMPP, cliquer sur **Start** pour **Apache** et **MySQL**. Relever le port affiché pour MySQL.
 
-| Dossier | Contenu |
-| --- | --- |
-| `frontend/` | Pages HTML, styles et interactions JavaScript |
-| `backend/` | API PHP, classes métier et connexion à MariaDB |
-| `database/` | Schéma SQL et migrations |
-| `documentation/Conception/` | Modèles et diagrammes de conception |
-| `tests/` | Tests PHP des examens et des étudiants |
-| `docs/` | Démonstration autonome publiée depuis la branche `main` |
+L’application utilise le port `3307` par défaut. Si MySQL utilise ce port, passer à l’étape suivante. Si le port est `3306`, ouvrir **Config** à côté d’Apache, choisir **Apache (httpd.conf)** et ajouter cette ligne à la fin du fichier de configuration Apache.
+
+```apache
+SetEnv CAMPUS_PORT 3306
+```
+
+Enregistrer puis redémarrer Apache. Pour un autre port, remplacer `3306` par le numéro relevé. Ce réglage permet de conserver les fichiers du projet intacts.
+
+### 3. Importer la base de données
+
+1. Cliquer sur **Admin** à côté de MySQL pour ouvrir phpMyAdmin.
+2. Vérifier qu’il n’existe pas déjà de base `campus_planning`. Si elle existe, conserver ses données et utiliser une instance vierge pour cette installation.
+3. Depuis l’accueil de phpMyAdmin, ouvrir **Importer**, sélectionner `C:\xampp\htdocs\Examens\database\base.sql` puis cliquer sur **Exécuter**.
+4. Vérifier que la base `campus_planning` contient notamment les tables `utilisateur`, `enseignant` et `salle`. Le script crée lui-même la base. Les migrations séparées sont destinées aux anciennes installations.
+
+### 4. Initialiser le compte administrateur
+
+Ouvrir PowerShell et exécuter les commandes suivantes. Utiliser le port MySQL relevé à l’étape 2, car le terminal ne reprend pas les réglages d’Apache.
+
+```powershell
+Set-Location C:\xampp\htdocs\Examens
+$env:CAMPUS_PORT = '3306'
+& 'C:\xampp\php\php.exe' .\scripts\initialiser.php
+```
+
+Le script génère un mot de passe pour le compte `admin` et l’affiche une seule fois. Le conserver en lieu sûr.
+
+### 5. Ouvrir l’application
+
+Dans le navigateur, saisir `localhost/Examens/` dans la barre d’adresse. Si Apache utilise un port différent de 80, préciser ce port après `localhost`, par exemple `localhost:8080/Examens/`. Se connecter avec `admin` et le mot de passe généré, puis ouvrir le planning.
+
+Pour les utilisations suivantes, démarrer simplement Apache et MySQL. L’import et l’initialisation du compte ne sont nécessaires qu’à la première installation.
+
+> Cette configuration est destinée à un usage local. Ne pas exposer sur Internet une installation XAMPP utilisant un compte de base de données sans mot de passe.
