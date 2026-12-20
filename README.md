@@ -4,6 +4,15 @@ EMSI Exams aide une école à organiser ses sessions d’examens. L’équipe p�
 
 Les étudiants consultent les dates, les horaires et les salles de leurs épreuves. Les enseignants retrouvent leurs missions de surveillance et signalent leurs disponibilités. Les administrateurs gèrent les comptes et consultent le journal des opérations.
 
+## Équipe du projet
+
+Les quatre membres de l’équipe ont contribué à parts égales à la réalisation d’EMSI Exams.
+
+- Hossam ANNAB
+- Doha LOUTFI
+- Adnane LAKRAA
+- Ismail BOULAC
+
 ## Installation locale sous Windows avec XAMPP
 
 L’application utilise PHP avec PDO MySQL. Dans le panneau XAMPP, le service **MySQL** lance MariaDB. Le script fourni cible MariaDB 10.4. Les étapes ci-dessous supposent une installation locale de XAMPP dans `C:\xampp` avec PHP 8.2 et le compte de développement MySQL `root` sans mot de passe.
