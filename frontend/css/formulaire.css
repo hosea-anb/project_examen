@@ -1,0 +1,59 @@
+/* Formulaire et aperçu de capacité */
+.planifier>.carte>.grille {
+    grid-template-columns: 100%;
+    gap: 11px
+}
+
+.indications {
+    position: sticky;
+    top: 22px
+}
+
+#fin,
+#total {
+    font-weight: 600;
+    color: var(--vert)
+}
+
+.apercu {
+    background: var(--motif), var(--degrade);
+    color: white;
+    border-radius: 18px;
+    padding: 1.35em;
+    overflow-wrap: anywhere
+}
+
+.apercu h2 {
+    font-size: 1.45em;
+    margin: 5px 0
+}
+
+.apercu .bar {
+    margin-top: 1.35em;
+    font-size: .92em
+}
+
+.apercu progress {
+    display: block;
+    width: 100%;
+    height: 8px;
+    border: none;
+    background: #ffffff45;
+    border-radius: 10px;
+    margin-top: .66em;
+    overflow: hidden;
+    accent-color: #baf69c
+}
+
+.apercu progress::-webkit-progress-bar {
+    background: transparent
+}
+
+.apercu progress::-webkit-progress-value {
+    background: #bcff9a;
+    border-radius: 10px
+}
+
+.apercu.plein progress::-webkit-progress-value {
+    background: #ffab7d
+}

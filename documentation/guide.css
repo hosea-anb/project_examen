@@ -1,0 +1,10 @@
+/* Une même présentation pour toutes les fiches du guide. */
+body {font: 17px/1.6 system-ui; margin: auto; max-width: 850px; padding: 4%; color: #15382c}
+nav {display:flex; flex-wrap:wrap; gap:1em; border-bottom:3px solid #00863e; padding-bottom:1em}
+a,h2 {color:#006538}
+code,pre {background:#edf7ef; padding:.2em; overflow-wrap:anywhere}
+pre {padding:1em; white-space:pre-wrap}
+li {margin:.5em 0}
+table {border-collapse:collapse; width:100%}
+td,th {text-align:left; padding:.6em; border-bottom:1px solid #c4dacb; overflow-wrap:anywhere}
+th {background:#edf7ef}

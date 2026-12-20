@@ -1,0 +1,680 @@
+/* Couleurs EMSI, navigation, profils et tableaux */
+* {
+    box-sizing: border-box
+}
+
+/* Palette du logo et déclinaisons pour les textes, fonds et états */
+:root {
+    --emsi: #008d36;
+    --graphite: #575756;
+    --encre: #222d28;
+    --foret: #073e25;
+    --vert: #006f2c;
+    --menthe: #def4e5;
+    --pale: #eff9f2;
+    --papier: #fff;
+    --fond: #f4f7f5;
+    --filet: #dce6df;
+    --doux: #eef1ef;
+    --rouge: #ab251c;
+    --rose: #fff1ef;
+    --ombre: 0 3px 12px #173e2407;
+    --marge: clamp(20px, 2.7vw, 48px);
+    --menu: clamp(195px, 17.6vw, 300px);
+    --motif: repeating-radial-gradient(circle at 108% -45%, transparent 0 17px, #ffffff12 18px 19px, transparent 20px 30px);
+    --degrade: linear-gradient(110deg, var(--foret), var(--vert));
+}
+
+body {
+    margin: 0;
+    color: var(--encre);
+    background: var(--fond);
+    font: clamp(15px, 1.19vw, 18px)/1.45 "Segoe UI", Arial, sans-serif
+}
+
+a {
+    color: inherit;
+    text-decoration: none
+}
+
+h1,
+h2,
+h3,
+p {
+    margin: 0
+}
+
+h1,
+h2,
+h3,
+strong,
+.marque {
+    letter-spacing: -.035em;
+    font-weight: 700;
+    line-height: 1.23
+}
+
+h1 {
+    font-size: 2em
+}
+
+h2 {
+    font-size: 1.19em
+}
+
+h3 {
+    font-size: 1.07em
+}
+
+small,
+.haut p {
+    display: block;
+    color: var(--graphite);
+    font-size: .9em;
+    margin-top: 5px
+}
+
+button,
+.bouton,
+input,
+select {
+    font: inherit;
+    min-height: 43px;
+    border: none;
+    border-radius: 10px;
+    padding: 11px 14px
+}
+
+button,
+.bouton {
+    display: inline-block;
+    background: var(--vert);
+    color: white;
+    font-weight: 650;
+    cursor: pointer;
+    text-align: center;
+    padding: 13px 19px;
+    box-shadow: 0 2px 4px #04371c0d
+}
+
+button:hover,
+.bouton:hover,
+.badge[href]:hover {
+    filter: brightness(.93)
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus,
+select:focus,
+summary:focus-visible {
+    outline: 3px solid var(--emsi);
+    outline-offset: 2px
+}
+
+input,
+select {
+    display: block;
+    width: 100%;
+    color: inherit;
+    background: white;
+    border: 1px solid #becdc3;
+    margin-top: 5px;
+    font-weight: 400;
+    min-width: 0
+}
+
+label,
+legend {
+    display: block;
+    font-size: .95em;
+    font-weight: 600;
+    min-width: 0
+}
+
+fieldset {
+    border: 1px solid var(--filet);
+    border-radius: 14px;
+    margin: 18px 0;
+    padding: 14px;
+    min-width: 0
+}
+
+input[type=checkbox] {
+    display: inline;
+    width: auto;
+    min-height: 0;
+    accent-color: var(--vert)
+}
+
+.case {
+    padding: 6px 0
+}
+
+aside {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: var(--menu);
+    background: linear-gradient(170deg, var(--foret), #0b3022 80%);
+    color: white;
+    padding: 0 1rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.35em;
+    overflow: auto
+}
+
+aside .marque {
+    display: block;
+    flex: none;
+    margin: 0 -1rem;
+    padding: 1.45rem 1.1rem;
+    background: white;
+    border-radius: 0 0 28px 0;
+    box-shadow: 0 4px 0 var(--emsi), 0 10px 22px #00170b18
+}
+
+aside .marque img {
+    display: block;
+    width: 100%;
+    height: auto
+}
+
+aside .marque:focus-visible {
+    outline-offset: -5px
+}
+
+aside .espace {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 9px 5px -10px;
+    font-size: .69em;
+    font-weight: 650;
+    letter-spacing: .11em;
+    text-transform: uppercase;
+    color: #b8dac5
+}
+
+aside .espace::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #ffffff30
+}
+
+@media(prefers-reduced-motion:no-preference) {
+    aside .marque img {
+        transition: transform .2s ease
+    }
+
+    aside .marque:hover img {
+        transform: scale(1.035)
+    }
+}
+
+nav {
+    display: grid;
+    gap: 3px;
+    overflow-y: auto;
+    min-height: 0;
+    scrollbar-width: thin
+}
+
+nav a {
+    font-size: .97em;
+    color: #edf8f0
+}
+
+nav a,
+footer a {
+    padding: .61em .9em;
+    font-weight: 550;
+    border-radius: 10px
+}
+
+nav a:hover,
+.sortir:hover {
+    background: #ffffff16
+}
+
+.actif,
+nav a.actif:hover {
+    color: var(--foret);
+    background: var(--menthe);
+    font-weight: 700
+}
+
+aside form {
+    flex-shrink: 0;
+    margin-top: auto;
+    padding: .85em .75em 0;
+    border-top: 1px solid #ffffff29
+}
+
+aside small {
+    color: #bed2c4;
+    overflow-wrap: anywhere
+}
+
+.sortir {
+    box-shadow: none;
+    background: none;
+    padding: 8px 0;
+    font-size: .9em
+}
+
+main {
+    margin-left: var(--menu);
+    padding: var(--marge);
+    min-width: 0
+}
+
+main h1 {
+    color: var(--foret)
+}
+
+main>.bar:first-child {
+    margin-bottom: 1.4em
+}
+
+header,
+footer {
+    display: none
+}
+
+.bar,
+.filtres,
+.fleches {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap
+}
+
+.bar {
+    justify-content: space-between
+}
+
+.bar>div:first-child {
+    flex: 1;
+    min-width: 0
+}
+
+.haut,
+.outils,
+main>h1,
+#recherche {
+    margin-bottom: 1.25em
+}
+
+.duo,
+.grille,
+.semaine,
+.pile {
+    display: grid;
+    gap: 1em;
+    align-items: start;
+    grid-template-columns: repeat(2, minmax(0, 1fr))
+}
+
+/* Indicateurs du tableau de bord */
+.carte,
+.info,
+.erreur,
+.semaine {
+    background: var(--papier);
+    border: 1px solid var(--filet);
+    box-shadow: var(--ombre);
+    padding: 1.25em;
+    border-radius: 16px;
+    overflow-wrap: anywhere
+}
+
+.vedette:not(.rouge),
+.bandeau {
+    background: var(--motif), var(--degrade);
+    color: white;
+    border-color: transparent
+}
+
+.duo section>h2 {
+    margin: 6px 0;
+    font-size: 1.24em
+}
+
+.pile {
+    grid-template-columns: minmax(0, 1fr);
+    gap: .8em
+}
+
+.carte p,
+.epreuve p {
+    margin: .45em 0
+}
+
+.badge {
+    display: inline-block;
+    font-weight: 700;
+    font-size: .78em;
+    text-align: center;
+    border-radius: 40px;
+    padding: .48em .9em;
+    min-height: auto
+}
+
+/* Les libellés d’état restent visibles indépendamment de la couleur. */
+.lime,
+.menthe,
+.info {
+    background: var(--menthe);
+    color: var(--foret);
+    border-color: #c7e8d2
+}
+
+.orange,
+.gris,
+.jaune {
+    background: var(--doux);
+    color: #35463d
+}
+
+.carte.jaune {
+    background: var(--papier);
+    border-left: 4px solid #9fbaaa
+}
+
+.carte.jaune p,
+.carte.rose p {
+    font-size: .94em;
+    margin: .55em 0 .9em
+}
+
+.rose,
+.erreur,
+.rouge {
+    background: var(--rose);
+    border-color: #f5c9c5;
+    color: var(--rouge)
+}
+
+.danger {
+    background: var(--rouge);
+    color: white
+}
+
+.blanc {
+    background: white;
+    color: var(--foret)
+}
+
+.rouge .blanc,
+.rose .blanc {
+    color: var(--rouge)
+}
+
+.noir {
+    background: var(--foret);
+    color: white
+}
+
+.pale {
+    background: var(--pale);
+    color: var(--vert);
+    border: 1px solid #c2e2cb
+}
+
+.badge[href],
+button.badge {
+    background: var(--pale);
+    color: var(--vert);
+    box-shadow: inset 0 0 0 1px #c9e8d3
+}
+
+.badge.rouge[href] {
+    color: var(--rouge);
+    background: var(--rose);
+    box-shadow: inset 0 0 0 1px #f1c3c0
+}
+
+.badge.orange[href] {
+    background: var(--doux);
+    color: #35463d;
+    box-shadow: none
+}
+
+.rouge small,
+.menthe small,
+.epreuve small {
+    color: inherit
+}
+
+.info,
+.erreur {
+    margin-bottom: 1em
+}
+
+.lien,
+td a,
+main>a {
+    color: var(--vert);
+    font-weight: 700
+}
+
+.lien:hover,
+td a:hover {
+    text-decoration: underline
+}
+
+.defile {
+    overflow: auto;
+    padding: 8px
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    text-align: left;
+    font-size: .93em
+}
+
+td,
+th {
+    padding: 14px;
+    white-space: nowrap;
+    border-bottom: 1px solid #edf1eb
+}
+
+th {
+    background: var(--pale);
+    color: var(--foret);
+    font-weight: 650
+}
+
+tbody tr:hover {
+    background: #f7fbf8
+}
+
+#recherche {
+    max-width: 32em
+}
+
+input:focus,
+select:focus {
+    border-color: var(--emsi);
+    outline: 3px solid #008d3626;
+    outline-offset: 0
+}
+
+::selection {
+    background: #c3edcf;
+    color: var(--foret)
+}
+
+.perso main>.pile {
+    max-width: 780px;
+    margin: auto
+}
+
+.vedette {
+    padding: 1.65em
+}
+
+.vedette h2 {
+    font-size: 1.68em;
+    margin: .35em 0
+}
+
+.vedette:not(.rouge) .noir {
+    background: white;
+    color: var(--foret)
+}
+
+.vedette:not(.rouge) .pale {
+    background: transparent;
+    color: white;
+    border-color: #ffffff77
+}
+
+.identite {
+    padding: 0;
+    overflow: hidden
+}
+
+.bandeau {
+    display: flex;
+    gap: 1.2em;
+    padding: 2em;
+    align-items: center
+}
+
+.bandeau h2 {
+    font-size: 1.5em
+}
+
+.bandeau p {
+    margin: 4px 0 0
+}
+
+.initiales {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 3em;
+    height: 3em;
+    font-size: 1.45em;
+    border-radius: 50%;
+    background: var(--menthe);
+    color: var(--foret);
+    font-weight: 700
+}
+
+.identite dl {
+    margin: 0 2em
+}
+
+.identite dl div {
+    padding: 1.1em 0;
+    border-bottom: 1px solid var(--filet)
+}
+
+.identite dt {
+    font-size: .87em;
+    color: var(--graphite)
+}
+
+.identite dd {
+    margin: 4px 0 0;
+    font-weight: 600
+}
+
+.identite form {
+    padding: 1.4em 2em
+}
+
+article details {
+    margin-top: 12px
+}
+
+.libelle {
+    flex: 1;
+    min-width: 0
+}
+
+.alerte .libelle p {
+    margin: .16em 0
+}
+
+.ouvrir-jour {
+    display: inline-block;
+    background: white;
+    color: var(--vert);
+    padding: 10px 14px;
+    margin-top: 16px;
+    font-weight: 650;
+    border-radius: 10px;
+    font-size: .9em
+}
+
+.recherche {
+    margin: 12px 0
+}
+
+.recherche #recherche {
+    margin: 0
+}
+
+.recherche output {
+    font-weight: 650;
+    color: var(--vert);
+    font-size: .9em
+}
+
+.tri {
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    border-radius: 3px;
+    min-height: 28px;
+    color: inherit;
+    font-weight: inherit
+}
+
+.tri::after {
+    content: " ↕";
+    color: #648775
+}
+
+th[aria-sort=ascending] .tri::after {
+    content: " ↑";
+    color: var(--vert)
+}
+
+th[aria-sort=descending] .tri::after {
+    content: " ↓";
+    color: var(--vert)
+}
+
+.avatar {
+    display: inline-grid;
+    place-items: center;
+    font-size: .8em;
+    vertical-align: middle;
+    margin-right: 10px;
+    width: 2.7em;
+    height: 2.7em;
+    background: var(--menthe);
+    color: var(--foret);
+    border-radius: 50%;
+    font-weight: 700
+}
+
+tr:nth-child(3n+2) .avatar {
+    background: #eae6ff;
+    color: var(--prune)
+}
+
+tr:nth-child(3n) .avatar {
+    background: #cff4f5;
+    color: var(--turquoise)
+}

@@ -1,0 +1,171 @@
+/* Semaine et épreuves */
+.semaine {
+    grid-template-columns: repeat(var(--jours), minmax(0, 1fr));
+    align-items: stretch;
+    gap: 0;
+    padding: 0;
+    overflow: hidden
+}
+
+.semaine section {
+    align-content: start;
+    padding: 12px;
+    min-height: 15em
+}
+
+.semaine section+section {
+    border-left: 1px solid var(--filet)
+}
+
+.semaine h3 {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--graphite);
+    font-size: .95em;
+    font-weight: 600;
+    padding: 4px 4px 12px;
+    border-bottom: 1px solid var(--filet)
+}
+
+.semaine h3 span {
+    color: var(--foret);
+    font-size: 1.3em
+}
+
+.semaine section>small {
+    text-align: center;
+    color: #76827b
+}
+
+.epreuve {
+    border-radius: 10px;
+    padding: .85em;
+    font-size: .95em;
+    overflow-wrap: anywhere;
+    border-left: 3px solid var(--emsi)
+}
+
+.epreuve.vert {
+    color: white;
+    background: var(--vert);
+    border-color: var(--foret)
+}
+
+.epreuve.menthe {
+    background: var(--pale)
+}
+
+.epreuve.orange {
+    border-color: var(--graphite)
+}
+
+.epreuve.rouge {
+    border-color: var(--rouge)
+}
+
+.epreuve time {
+    display: block;
+    font-size: .9em;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+    margin-bottom: .35em
+}
+
+.epreuve small {
+    margin-top: .5em
+}
+
+summary {
+    cursor: pointer;
+    font-weight: 650
+}
+
+.epreuve summary,
+.filtres summary {
+    list-style: none
+}
+
+.epreuve small {
+    font-weight: 400
+}
+
+.filtres {
+    gap: 8px
+}
+
+.filtres details {
+    position: relative
+}
+
+.filtres summary,
+.fleches a {
+    background: white;
+    border: 1px solid var(--filet);
+    border-radius: 10px;
+    padding: .7em 1em;
+    font-weight: 600
+}
+
+.filtres summary::after {
+    content: '';
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    transform: rotate(45deg);
+    margin: 0 0 3px 12px
+}
+
+.fleches a:hover,
+.filtres summary.actif,
+.filtres summary:hover,
+.filtres details[open] summary {
+    background: var(--vert);
+    color: white
+}
+
+.filtres details>div {
+    position: absolute;
+    background: white;
+    padding: 12px;
+    z-index: 2;
+    top: 110%;
+    width: 250px;
+    border-radius: 14px;
+    box-shadow: 0 8px 28px #10271b22
+}
+
+.filtres button,
+.perso article button,
+.bouton.blanc {
+    display: block;
+    width: 100%;
+    margin-top: 10px;
+    padding: 12px
+}
+
+.fleches a {
+    font-size: 1.3em;
+    line-height: 1;
+    padding: .52em .78em
+}
+
+.epreuve.lime {
+    background: #ede8ff;
+    color: #47298b;
+    border-color: #9670df
+}
+
+.epreuve.menthe {
+    background: #d9f6fb;
+    color: #085564;
+    border-color: #26b7ca
+}
+
+.epreuve.orange {
+    background: #ffefd9;
+    color: #803507;
+    border-color: #feaa4e
+}

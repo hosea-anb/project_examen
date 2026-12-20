@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Traçabilité du projet · EMSI Exams</title>
+<link rel="stylesheet" href="guide.css">
+</head><body>
+<nav><a href="Guide.html">Guide</a>
+<a href="Installation.html">Installation</a>
+<a href="Tracabilite.html">Traçabilité</a>
+<a href="Conception/MCD/MCD.html">Données</a>
+<a href="Conception/MCC/MCC.html">Échanges</a></nav>
+<h1>Traçabilité du projet</h1>
+<h2>Étapes de réalisation</h2>
+<ol><li>Comparer les documents de conception avec les tables SQL et les besoins de chaque rôle.</li>
+<li>Conserver les liens entre groupes, salles et épreuves et ajouter les comptes individuels.</li>
+<li>Extraire les classes communes, séparer les traitements et l’affichage, puis ranger les ressources par type.</li>
+<li>Créer les pages HTML, déplacer l’affichage dans les fonctions JavaScript et relier le navigateur aux réponses JSON de PHP.</li><li>Vérifier les règles avec PHP et parcourir les deux adresses sur une base de démonstration.</li></ol>
+<table><thead><tr><th>Besoin</th><th>Fichier principal</th><th>Vérification</th></tr></thead><tbody>
+<tr><td>Éviter les conflits</td><td>backend/classes/Examen.php</td><td>T01 à T03, salle, groupe et surveillant</td></tr>
+<tr><td>Capacité et horaires</td><td>backend/classes/Examen.php</td><td>T04 à T11, dont les créneaux adjacents</td></tr>
+<tr><td>Libérer la salle après annulation</td><td>backend/classes/Fiche.php</td><td>T12</td></tr>
+<tr><td>Identifiant et accès individuel</td><td>backend/classes/CompteEtudiant.php</td><td>T13 à T16, réservation, homonymes, activation et suspension</td></tr>
+<tr><td>Examens du groupe</td><td>backend/controllers/agendaController.php</td><td>Changer de groupe et vérifier les épreuves visibles</td></tr>
+<tr><td>Surveillances</td><td>backend/controllers/surveillanceController.php</td><td>Signaler une indisponibilité et consulter les alertes</td></tr>
+<tr><td>Navigation et recherche</td><td>frontend/pages et frontend/js</td><td>Changer de semaine et filtrer les étudiants sur ordinateur et mobile</td></tr>
+</tbody></table>
+<h2>Historique des actions</h2><p>La page Journal affiche la date en UTC, le compte, l’opération, l’objet et son numéro. Pour retrouver une intervention, filtre la liste avec le nom du compte ou de l’objet.</p>
+<p>Les images de Conception sont des documents de départ. Les synthèses MCD et MCC ont été reconstituées à partir du projet. La structure actuelle des 13 tables figure dans <code>database/base.sql</code>.</p>
+</body></html>

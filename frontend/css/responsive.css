@@ -1,0 +1,449 @@
+/* Adapter les pages à la taille de l’écran */
+@media(min-width:801px) and (max-height:880px) {
+    .administration aside {
+        font-size: 14px;
+        gap: 14px;
+        padding-bottom: 8px
+    }
+
+    .administration nav a {
+        padding: .42em .8em
+    }
+
+    .administration aside .marque {
+        padding-block: 16px
+    }
+
+    .administration aside .espace {
+        margin: 5px 6px 0
+    }
+}
+
+@media(max-width:1050px) {
+    .filtres details>div {
+        left: 0
+    }
+
+    .semaine section {
+        padding: 8px
+    }
+
+    .epreuve {
+        padding: 10px;
+        font-size: .86em
+    }
+}
+
+@media(max-width:800px) {
+
+    aside,
+    .bureau {
+        display: none
+    }
+
+    body {
+        font-size: 16px
+    }
+
+    main {
+        margin: 0;
+        padding: 16px 16px 106px
+    }
+
+    header {
+        display: block;
+        padding: 24px 20px 19px;
+        background: white;
+        color: var(--vert);
+        border-bottom: 3px solid var(--emsi);
+        font-size: 14px
+    }
+
+    header h1 {
+        margin-top: 3px
+    }
+
+    footer {
+        display: flex;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 5;
+        border-top: 1px solid var(--filet);
+        justify-content: space-between;
+        gap: 4px;
+        background: white;
+        padding: 12px 12px calc(12px + env(safe-area-inset-bottom))
+    }
+
+    footer a {
+        flex: 1;
+        text-align: center;
+        font-size: 13px;
+        font-weight: 700;
+        padding: 13px 3px
+    }
+
+    .duo,
+    .grille,
+    .semaine {
+        grid-template-columns: minmax(0, 1fr)
+    }
+
+    .carte:not(.identite, .login) {
+        padding: 17px
+    }
+
+    .identite .bandeau,
+    .identite form,
+    .login {
+        padding: 1.3em
+    }
+
+    .identite dl {
+        margin: 0 1.3em
+    }
+
+    .bandeau {
+        gap: .8em
+    }
+
+    .bandeau h2 {
+        font-size: 1.25em
+    }
+
+    .initiales {
+        font-size: 1.15em
+    }
+
+    .semaine section {
+        min-height: auto;
+        padding: 14px;
+        gap: 8px
+    }
+
+    .semaine section+section {
+        border: 0
+    }
+
+    .semaine h3 {
+        justify-content: start;
+        gap: .45em;
+        border: 0;
+        padding: 0
+    }
+
+    .semaine h3 span {
+        font-size: 1em
+    }
+
+    .epreuve time {
+        display: inline;
+        margin-right: .5em
+    }
+
+    .haut:empty {
+        display: none
+    }
+
+    .haut:has(>.bureau:only-child) {
+        display: none
+    }
+
+    .bar.haut {
+        align-items: start
+    }
+
+    .haut h1 {
+        font-size: 1.5em;
+        min-width: 185px
+    }
+
+    .semaine section:has(>small) {
+        display: none
+    }
+
+    .epreuve {
+        font-size: 1em;
+        padding: 16px
+    }
+
+    .filtres {
+        position: relative
+    }
+
+    .filtres details {
+        position: static
+    }
+
+    .filtres details>div {
+        top: 100%;
+        width: 100%
+    }
+
+    .filtres summary {
+        font-size: 14px
+    }
+
+    .badge {
+        font-size: 13px
+    }
+
+    .indications {
+        position: static
+    }
+
+    .planifier .indications {
+        grid-row: 1
+    }
+
+    .planifier {
+        gap: 12px
+    }
+
+    .perso .pile {
+        gap: 12px
+    }
+
+    .perso .carte small {
+        font-size: 14px
+    }
+
+    .perso article h2 {
+        font-size: 1.08em
+    }
+
+    .perso .vedette h2 {
+        font-size: 1.53em
+    }
+}
+
+@media print {
+    body {
+        background: white;
+        font-size: 11pt
+    }
+
+    header,
+    aside,
+    footer,
+    .outils,
+    button,
+    .info,
+    .badge[href] {
+        display: none
+    }
+
+    .bureau {
+        display: block
+    }
+
+    main {
+        margin: 0;
+        padding: 0
+    }
+
+    .semaine {
+        grid-template-columns: repeat(var(--jours), minmax(0, 1fr))
+    }
+
+    .semaine .epreuve {
+        color: black;
+        background: white;
+        border: 1px solid #999;
+        break-inside: avoid
+    }
+}
+
+@media(max-width:1100px) {
+    .indicateurs a {
+        padding: .9em;
+        gap: .55em
+    }
+
+    .picto {
+        font-size: .85em
+    }
+
+    .distribution {
+        gap: .75em
+    }
+
+    .charge {
+        padding-left: 1em
+    }
+
+    .panorama,
+    .bilan {
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr)
+    }
+
+    .ligne-examen {
+        grid-template-columns: auto 1fr;
+        gap: 5px 12px
+    }
+
+    .ligne-examen .date-carte {
+        grid-row: span 2
+    }
+
+    .ligne-examen .badge {
+        justify-self: start
+    }
+
+    .ligne-examen>span:last-child {
+        display: none
+    }
+}
+
+@media(max-width:960px) {
+
+    .bilan,
+    .panorama {
+        grid-template-columns: minmax(0, 1fr)
+    }
+
+    .charge {
+        border: 0;
+        border-top: 1px solid #ffffff40;
+        padding: 16px 0 0
+    }
+
+    .indicateurs {
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+    }
+
+    .indicateurs div span {
+        font-size: .8em
+    }
+
+    .anneau {
+        width: 110px
+    }
+}
+
+@media(max-width:800px) {
+    .administration footer a {
+        font-size: 12px;
+        padding-inline: 1px
+    }
+
+    .administration footer {
+        padding-inline: 8px
+    }
+
+    .panorama {
+        padding: 18px
+    }
+
+    .focus-examen {
+        padding: 6px 0;
+        gap: 22px
+    }
+
+    .almanach {
+        font-size: 12px
+    }
+
+    .titre-dash .bouton {
+        font-size: .88em;
+        padding: 11px
+    }
+
+    .titre-dash p {
+        font-size: .78em
+    }
+
+    .distribution {
+        gap: 1em
+    }
+
+    .indicateurs a {
+        position: relative;
+        padding: 12px;
+        align-items: start
+    }
+
+    .indicateurs strong {
+        font-size: 1.5em
+    }
+
+    .indicateurs .picto {
+        font-size: .73em
+    }
+
+    .barres a {
+        height: 85px
+    }
+
+    .bar .date-carte+.libelle {
+        flex-basis: 55%
+    }
+
+    .bilan .lien {
+        font-size: .8em
+    }
+}
+
+@media(max-width:420px) {
+    .indicateurs .picto {
+        position: absolute;
+        right: 10px;
+        top: 10px
+    }
+
+    .indicateurs div span {
+        margin-top: 10px
+    }
+
+    .bilan h2 {
+        font-size: 1.04em
+    }
+
+    .anneau {
+        width: 88px;
+        font-size: .87em
+    }
+
+    .legende {
+        font-size: .79em
+    }
+
+    .a-faire {
+        flex-wrap: wrap
+    }
+}
+
+@media print {
+    .semaine .epreuve {
+        background: white;
+        color: black
+    }
+
+    .indicateurs a,
+    .panorama,
+    .anneau {
+        print-color-adjust: exact
+    }
+}
+
+@media(max-width:800px) {
+    .apercu {
+        padding: 1em
+    }
+
+    .apercu h2 {
+        font-size: 1.15em
+    }
+
+    .apercu .bar {
+        margin-top: .75em
+    }
+}
+
+@media(min-width:801px) and (max-height:700px) {
+    .indications {
+        position: static
+    }
+}

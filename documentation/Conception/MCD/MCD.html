@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modèle conceptuel des données · EMSI Exams</title>
+<link rel="stylesheet" href="../../guide.css">
+</head><body>
+<nav><a href="../../Guide.html">Guide</a>
+<a href="../../Installation.html">Installation</a>
+<a href="../../Tracabilite.html">Traçabilité</a>
+<a href="../../Conception/MCD/MCD.html">Données</a>
+<a href="../../Conception/MCC/MCC.html">Échanges</a></nav>
+<h1>Modèle conceptuel des données</h1>
+<p>Synthèse reconstituée à partir des relations SQL et des règles PHP.</p><ul>
+<li>Une filière regroupe plusieurs groupes possibles. Chaque étudiant appartient à un groupe.</li>
+<li>Un étudiant possède au plus un compte. Chaque utilisateur a un rôle. Un compte réservé peut rester inactif.</li>
+<li>Un enseignant peut enseigner plusieurs matières et une matière peut avoir plusieurs enseignants.</li>
+<li>Un examen concerne une matière, une salle et au moins un groupe. Chaque groupe peut passer plusieurs examens.</li>
+<li>Un examen peut avoir plusieurs surveillants. Chaque affectation relie un enseignant à une épreuve et porte un rôle et une réponse.</li>
+<li>Le journal conserve les informations sur les opérations effectuées.</li></ul>
+<p><a href="../MLD/MLD%20textuelle.png">Voir le modèle logique initial</a></p>
+</body></html>

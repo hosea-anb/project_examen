@@ -1,0 +1,631 @@
+/* Indicateurs de gestion */
+/* Tableau de bord */
+:root {
+    --espace: clamp(14px, 1.4vw, 24px);
+    --peche: #fff0df;
+    --prune: #673db1;
+    --turquoise: #006d78
+}
+
+.compteur {
+    float: right;
+    min-width: 1.6em;
+    text-align: center;
+    color: #713008;
+    background: #ffcb88;
+    border-radius: 20px;
+    font-size: .84em
+}
+
+.titre-dash p {
+    color: #567163;
+    margin-top: 3px
+}
+
+.titre-dash .bouton {
+    background: linear-gradient(105deg, #006a32, #008641);
+    box-shadow: 0 4px 12px #08753427
+}
+
+.panorama,
+.bilan {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: var(--espace)
+}
+
+.panorama {
+    background: radial-gradient(ellipse at 50% 130%, #09a574, transparent 62%), linear-gradient(115deg, #064631, #007836 62%, #00634e);
+    color: white;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 1.35em 1.65em;
+    border-radius: 22px;
+    box-shadow: 0 9px 21px #006f2c17
+}
+
+.panorama::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: repeating-radial-gradient(ellipse 55% 210% at 1% 120%, transparent 0 19px, #ffffff0b 20px 21px, transparent 22px 38px);
+    mask-image: linear-gradient(90deg, #000, transparent 32%, #000 48%, transparent 66%)
+}
+
+.focus-examen {
+    display: flex;
+    align-items: center;
+    gap: clamp(22px, 3vw, 55px);
+    padding: 8px;
+    min-width: 0;
+    overflow-wrap: anywhere
+}
+
+.surtitre {
+    display: block;
+    text-transform: uppercase;
+    font-size: .72em;
+    font-weight: 750;
+    letter-spacing: .14em;
+    color: #b6f6cb
+}
+
+.focus-examen h2 {
+    margin: .3em 0;
+    font-size: clamp(22px, 2.15vw, 38px);
+    line-height: 1.12
+}
+
+.focus-examen p {
+    font-size: .96em;
+    color: #effffa;
+    margin: 3px 0
+}
+
+.almanach {
+    position: relative;
+    flex: none;
+    text-align: center;
+    background: linear-gradient(125deg, white, #e5f1ed);
+    border-radius: 13px;
+    width: 5.7em;
+    transform: rotate(-9deg);
+    color: var(--foret);
+    font-size: clamp(15px, 1.35vw, 22px);
+    box-shadow: 0 3px 0 #acded1, 0 6px 0 white, 0 8px 0 #93caba, 0 18px 18px #002b245c
+}
+
+.almanach b {
+    display: block;
+    background: #ffae56;
+    color: #492607;
+    letter-spacing: .13em;
+    border-radius: 12px 12px 0 0;
+    padding: .7em 0 .3em;
+    text-transform: uppercase;
+    font-size: .76em
+}
+
+.almanach strong {
+    display: block;
+    font-size: 2.85em;
+    line-height: 1.28;
+    letter-spacing: -.065em
+}
+
+.almanach::before,
+.almanach::after {
+    content: "";
+    position: absolute;
+    top: -.45em;
+    left: 22%;
+    height: 1.1em;
+    width: .42em;
+    border-radius: 1em;
+    background: linear-gradient(90deg, #acbdb8, white, #bdd8ca);
+    box-shadow: 0 2px 0 #894418
+}
+
+.almanach::after {
+    left: 70%
+}
+
+.almanach i {
+    position: absolute;
+    bottom: -.7em;
+    right: -.8em;
+    background: #c5ff93;
+    width: 2.5em;
+    height: 2.5em;
+    border-radius: 50%;
+    border: 3px solid #05724c;
+    transform: rotate(9deg)
+}
+
+.almanach i::after {
+    content: "";
+    position: absolute;
+    left: 28%;
+    top: 26%;
+    width: 40%;
+    height: 20%;
+    transform: rotate(-45deg);
+    border-left: 3px solid;
+    border-bottom: 3px solid
+}
+
+.charge {
+    border-left: 1px solid #ffffff40;
+    padding-left: 1.65em
+}
+
+.charge h2 {
+    font-size: 1.06em;
+    letter-spacing: -.015em
+}
+
+.charge p {
+    font-size: .8em;
+    color: #e0f8e9;
+    margin-top: 2px
+}
+
+.passer {
+    display: flex;
+    gap: 6px
+}
+
+.passer a {
+    width: 1.6em;
+    height: 1.6em;
+    display: grid;
+    place-items: center;
+    font-size: 1.22em;
+    line-height: 1;
+    border-radius: 9px;
+    background: #ffffff1a;
+    border: 1px solid #ffffff39
+}
+
+.passer a:hover,
+.barres a:hover {
+    background: #ffffff29
+}
+
+.barres {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    margin-top: 7px
+}
+
+.barres a {
+    height: 95px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 4px;
+    border-radius: 8px;
+    font-size: .78em;
+    color: #ddffed;
+    position: relative
+}
+
+.barres b {
+    font-size: 1.07em;
+    color: white
+}
+
+.barres span {
+    display: block;
+    border-radius: 6px 6px 2px 2px;
+    width: 54%;
+    max-width: 32px;
+    height: max(3px, calc(var(--taille)*.49));
+    background: linear-gradient(#d4ff9c, #80efb2)
+}
+
+.barres a:focus-visible,
+.panorama a:focus-visible {
+    outline-color: white
+}
+
+.indicateurs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--espace);
+    margin: var(--espace) 0
+}
+
+.indicateurs a {
+    display: flex;
+    align-items: center;
+    gap: .8em;
+    padding: 1.05em;
+    background: white;
+    border: 1px solid var(--filet);
+    border-radius: 16px;
+    box-shadow: var(--ombre)
+}
+
+.indicateurs strong {
+    display: block;
+    font-size: 1.9em;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums
+}
+
+.indicateurs div span {
+    display: block;
+    font-size: .84em;
+    color: #505f58;
+    line-height: 1.25;
+    margin-top: .22em
+}
+
+/* Pictogrammes dessinés en CSS */
+.picto {
+    display: grid;
+    place-items: center;
+    width: 2.9em;
+    height: 2.9em;
+    border-radius: 14px;
+    flex: none;
+    background: #d6f6df;
+    color: #00743b
+}
+
+.picto i,
+.picto i::before,
+.picto i::after {
+    display: block;
+    position: relative;
+    box-sizing: border-box
+}
+
+.picto i::before,
+.picto i::after {
+    content: "";
+    position: absolute
+}
+
+.cal i {
+    width: 20px;
+    height: 19px;
+    border-radius: 5px;
+    border: 2px solid;
+    background: linear-gradient(transparent 4px, currentColor 4px 6px, transparent 6px)
+}
+
+.cal i::before {
+    width: 2px;
+    height: 5px;
+    left: 3px;
+    top: -4px;
+    background: currentColor;
+    box-shadow: 8px 0
+}
+
+.cal i::after {
+    width: 3px;
+    height: 3px;
+    left: 3px;
+    top: 9px;
+    background: currentColor;
+    box-shadow: 6px 0
+}
+
+.porte {
+    background: #d8f6f7;
+    color: var(--turquoise)
+}
+
+.porte i {
+    width: 16px;
+    height: 20px;
+    border: 2px solid;
+    border-radius: 3px 3px 0 0
+}
+
+.porte i::before {
+    width: 22px;
+    height: 2px;
+    bottom: -2px;
+    left: -5px;
+    background: currentColor
+}
+
+.porte i::after {
+    width: 3px;
+    height: 3px;
+    right: 2px;
+    top: 7px;
+    border-radius: 50%;
+    background: currentColor
+}
+
+.personnes {
+    background: #efe6ff;
+    color: var(--prune)
+}
+
+.personnes i {
+    height: 10px;
+    width: 10px;
+    border: 2px solid;
+    border-radius: 50%;
+    top: -5px;
+    left: -2px
+}
+
+.personnes i::before {
+    width: 18px;
+    height: 8px;
+    border: 2px solid;
+    border-bottom: none;
+    border-radius: 9px 9px 0 0;
+    top: 10px;
+    left: -6px
+}
+
+.personnes i::after {
+    width: 6px;
+    height: 8px;
+    border-right: 2px solid;
+    border-radius: 50%;
+    right: -8px;
+    box-shadow: 3px 9px 0 -1px
+}
+
+.cloche {
+    background: var(--peche);
+    color: #ad450d
+}
+
+.cloche i {
+    border: 2px solid;
+    width: 17px;
+    height: 17px;
+    border-radius: 9px 9px 3px 3px
+}
+
+.cloche i::before {
+    width: 5px;
+    height: 3px;
+    border-radius: 0 0 5px 5px;
+    background: currentColor;
+    top: 16px;
+    left: 4px
+}
+
+.cloche i::after {
+    width: 3px;
+    height: 3px;
+    border-radius: 5px 5px 0 0;
+    background: currentColor;
+    top: -4px;
+    left: 5px
+}
+
+.bilan .carte {
+    padding: 1.35em
+}
+
+.bilan .bar {
+    margin-bottom: .75em
+}
+
+.bilan .lien,
+.a-faire b {
+    font-size: .85em
+}
+
+.ligne-examen {
+    display: grid;
+    align-items: center;
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    gap: .85em;
+    padding: .95em 0;
+    border-top: 1px solid var(--filet)
+}
+
+.ligne-examen h3 {
+    font-size: 1em;
+    letter-spacing: -.015em
+}
+
+.ligne-examen small {
+    font-size: .83em
+}
+
+.ligne-examen>span:last-child {
+    font-size: 1.4em;
+    color: #75847b
+}
+
+.ligne-examen:hover h3,
+.focus-examen:hover h2 {
+    text-decoration: underline;
+    text-underline-offset: 4px
+}
+
+.date-carte {
+    display: grid;
+    place-items: center;
+    flex: none;
+    min-width: 4.4em;
+    padding: .68em .35em;
+    font-weight: 700;
+    line-height: 1.12;
+    text-transform: uppercase;
+    border-radius: 12px;
+    font-size: .76em;
+    letter-spacing: .04em
+}
+
+.date-carte b {
+    font-size: 1.65em;
+    letter-spacing: -.035em;
+    margin-bottom: 3px
+}
+
+.ton1 {
+    background: #d8f7e5;
+    color: #006337
+}
+
+.ton2 {
+    background: #eae6ff;
+    color: #5635a4
+}
+
+.ton3 {
+    background: #cff4f5;
+    color: var(--turquoise)
+}
+
+.ton0,
+.badge.orange,
+.badge.orange[href] {
+    color: #8b3d0b;
+    background: #ffecd3
+}
+
+.distribution {
+    display: flex;
+    gap: 1.45em;
+    align-items: center;
+    justify-content: space-around;
+    padding: 1.1em 0
+}
+
+.anneau {
+    width: clamp(98px, 9vw, 152px);
+    aspect-ratio: 1;
+    flex: none;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: conic-gradient(#008d46 var(--ok), #9d83e9 var(--ok) var(--attente), var(--reste) var(--attente))
+}
+
+.anneau>div {
+    display: grid;
+    place-content: center;
+    text-align: center;
+    border-radius: 50%;
+    width: 74%;
+    height: 74%;
+    background: white
+}
+
+.anneau strong {
+    font-size: 1.38em
+}
+
+.anneau span {
+    color: var(--graphite);
+    font-size: .72em
+}
+
+.legende {
+    display: grid;
+    gap: .7em;
+    font-size: .87em;
+    flex: 1
+}
+
+.legende div {
+    display: flex;
+    align-items: center;
+    gap: .6em
+}
+
+.legende div::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border-radius: 4px;
+    background: #008d46
+}
+
+.legende div:nth-child(2)::before {
+    background: #9d83e9
+}
+
+.legende div:nth-child(3)::before {
+    background: #ff855a
+}
+
+.legende b {
+    margin-left: auto
+}
+
+.a-faire {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: .85em 1em;
+    background: #fff4e6;
+    color: #813807;
+    border-radius: 12px;
+    margin-top: .4em
+}
+
+.a-faire strong {
+    font-size: .93em
+}
+
+.a-faire b {
+    white-space: nowrap
+}
+
+.a-faire small {
+    font-size: .8em;
+    color: #795236
+}
+
+.a-faire:hover {
+    background: #ffe7c7
+}
+
+@media(prefers-reduced-motion:no-preference) {
+
+    .indicateurs a,
+    .almanach,
+    .a-faire,
+    .epreuve,
+    .ouvrir-jour {
+        transition: transform .2s, box-shadow .2s
+    }
+
+    .indicateurs a:hover,
+    .a-faire:hover,
+    .epreuve:hover,
+    .ouvrir-jour:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 18px #16453015
+    }
+
+    .focus-examen:hover .almanach {
+        transform: rotate(-4deg) translateY(-3px)
+    }
+
+    .barres span {
+        transform-origin: bottom;
+        animation: monter .45s ease-out
+    }
+
+    @keyframes monter {
+        from {
+            transform: scaleY(0)
+        }
+
+        to {
+            transform: scaleY(1)
+        }
+    }
+}

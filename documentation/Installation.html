@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Installation locale · EMSI Exams</title>
+<link rel="stylesheet" href="guide.css">
+</head><body>
+<nav><a href="Guide.html">Guide</a>
+<a href="Installation.html">Installation</a>
+<a href="Tracabilite.html">Traçabilité</a>
+<a href="Conception/MCD/MCD.html">Données</a>
+<a href="Conception/MCC/MCC.html">Échanges</a></nav>
+<h1>Installation locale</h1>
+<h2>Sur le poste déjà configuré</h2>
+<p>Démarre Apache et MariaDB dans XAMPP puis ouvre <a href="../">EMSI Exams</a> ou <a href="../public/">l’ancienne adresse</a> depuis localhost. Garde la base actuelle. Cette réorganisation ne demande aucun import SQL.</p>
+<h2>Sur un nouveau poste avec une base vierge</h2>
+<ol><li>Utilise PHP 8.2 avec PDO MySQL, mbstring et iconv. Place le dossier Examens dans <code>C:\xampp\htdocs</code>.</li>
+<li>Démarre Apache et MariaDB. Vérifie dans <code>backend/config/connexion.php</code> le port MariaDB (3307 par défaut) et les paramètres de connexion de ce poste.</li>
+<li>Dans phpMyAdmin, importe une seule fois <code>database/base.sql</code>. Il crée <code>campus_planning</code>. Les scripts de <code>database/migrations</code> concernent des versions antérieures.</li>
+<li>Dans l’invite de commandes, exécute les deux lignes suivantes. Garde le mot de passe généré pour le compte admin dans un endroit privé.</li></ol>
+<pre>cd /d C:\xampp\htdocs\Examens
+C:\xampp\php\php.exe scripts\initialiser.php</pre>
+<p>Ouvre <a href="http://localhost/Examens/">http://localhost/Examens/</a>. En cas de problème de connexion, vérifie le port affiché par XAMPP, le nom de la base et le module pdo_mysql.</p>
+<h2>Tests sur une copie de démonstration</h2>
+<p>Ces tests supposent les données initiales de janvier 2027. Utilise une instance MariaDB de test séparée. Dans cet exemple, elle écoute sur le port 33419. Adapte la valeur à ton instance de test.</p>
+<pre>set CAMPUS_PORT=33419
+C:\xampp\php\php.exe tests\testExamens.php
+C:\xampp\php\php.exe tests\testEtudiants.php</pre>
+<p>Les tests annulent leurs écritures à la fin. Ferme ensuite cette invite pour retrouver le port habituel. Le projet est prévu pour XAMPP en local.</p>
+</body></html>

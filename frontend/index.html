@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><title>EMSI Exams</title></head>
+<body>
+<noscript>Active JavaScript pour utiliser EMSI Exams.</noscript>
+<script>
+    // Les anciennes adresses utilisaient le paramètre page.
+    const filtres = new URLSearchParams(location.search);
+    const page = filtres.get('page') || 'connexion';
+    filtres.delete('page');
+    const pages = ["connexion","accueil","planning","suivi","annulations","alertes","mes","missions","profil","gestion","journal","filiere","groupe","etudiant","enseignant","matiere","salle","utilisateur","nouveau"];
+    const nom = pages.includes(page) ? page : 'connexion';
+    const chemin = nom === 'nouveau' ? 'planning' : nom;
+    if (nom === 'nouveau') filtres.set('id', '0');
+    location.replace('pages/' + chemin + '.html' + (filtres.size ? '?' + filtres : '') + location.hash);
+</script>
+</body>
+</html>

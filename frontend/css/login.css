@@ -1,0 +1,42 @@
+/* Page de connexion */
+.entree {
+    display: grid;
+    place-items: center;
+    min-height: 100dvh;
+    background: radial-gradient(ellipse at top left, #dbf2e3, transparent 60%), var(--fond)
+}
+
+.entree main {
+    margin: 0;
+    width: min(100%, 500px);
+    padding: 20px
+}
+
+.login {
+    padding: 2.3em;
+    box-shadow: 0 16px 50px #073e2510;
+    border-top: 4px solid var(--emsi)
+}
+
+.login .marque {
+    border-bottom: 1px solid var(--filet);
+    padding-bottom: 1.6em;
+    margin-bottom: 1.5em
+}
+
+.login img {
+    display: block;
+    width: min(85%, 270px);
+    height: auto;
+    margin: auto
+}
+
+.login p {
+    color: var(--graphite)
+}
+
+.login label,
+.login button {
+    margin-top: 1.2em;
+    width: 100%
+}
