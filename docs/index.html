@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Planning des examens · EMSI Exams</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f7f5;color:#15382f;font:16px/1.5 system-ui,sans-serif}
+main,nav{width:min(940px,92%);margin:auto}
+header{background:#093e34;color:white}
+nav,section,article,form{display:flex;align-items:center;gap:16px}
+nav,section{justify-content:space-between}
+nav{padding:22px 0;border-bottom:1px solid #ffffff33}
+nav strong{font-size:21px;letter-spacing:-1px}
+a{color:inherit;text-underline-offset:4px}
+section{padding:46px 0 54px}
+small{letter-spacing:2px;font-weight:700;color:#9de6bd}
+h1{font-size:clamp(30px,5vw,48px);letter-spacing:-.045em;line-height:1.1;margin:12px 0}
+p{margin:0}
+button,input,select{font:inherit;padding:12px 16px;border:1px solid #ccdcd6;border-radius:9px;background:white;color:inherit;min-width:0}
+button{cursor:pointer;background:#aff1bf;border:none;font-weight:650;color:#093e34}
+form{margin:30px 0 16px}
+input{flex:1}
+article{background:white;padding:20px 24px;border:1px solid #dde7e2;border-radius:14px;margin:10px 0;gap:26px}
+time{background:#e3f5ec;color:#126345;border-radius:10px;padding:8px 16px;text-align:center}
+time b{font-size:24px;display:block}
+article div{flex:1}
+h2{font-size:19px;margin:0 0 4px}
+article p,footer,output{color:#536b65}
+footer{margin:32px 0 60px}
+@media(max-width:650px){section,form,article{flex-wrap:wrap;gap:12px}input,select{width:100%;flex:auto}article{padding:14px}article div{min-width:60%}article strong{margin-left:78px}nav a{font-size:14px}}
+@media print{button,form,nav a,footer{display:none}header,small{color:black}section{padding:10px 0}article{break-inside:avoid}}
+</style>
+<header><nav><strong>EMSI Exams</strong><a href="https://github.com/hosea-anb/project_examen#readme">Guide et code source ↗</a></nav>
+<section style="width:min(940px,92%);margin:auto"><div><small>SESSION DE JANVIER 2027</small>
+<h1>Planning des examens</h1><p>Démonstration interactive avec des données fictives</p></div>
+<button onclick="window.print()">Imprimer le planning</button></section></header>
+<main>
+<form onsubmit="return false">
+<input type="search" placeholder="Rechercher une matière ou une salle" aria-label="Matière ou salle">
+<select aria-label="Groupe"><option value="">Tous les groupes</option><option>GI 3A</option><option>GI 3B</option><option>GI 4A</option></select>
+</form>
+<output aria-live="polite"></output>
+<div id="planning"></div>
+<footer>Cette démo fonctionne sans compte. Pour gérer les examens, les salles et les surveillances, <a href="https://github.com/hosea-anb/project_examen#installation-locale">installer l’application PHP et MariaDB</a>.</footer>
+</main>
+<script>
+const exams = [
+ [11,'Algorithmique','GI 3A','A12','09:00'],
+ [11,'Bases de données','GI 3B','B04','14:00'],
+ [12,'Génie logiciel','GI 4A','A12','09:00'],
+ [13,'Réseaux','GI 3A','C02','09:00'],
+ [13,'Algorithmique','GI 3B','A12','14:00'],
+ [14,'Architecture logicielle','GI 4A','B04','14:00']
+];
+const query = document.querySelector('input'), group = document.querySelector('select');
+const normalize = s => s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
+function render(){
+ const rows = exams.filter(([day,title,g,room]) =>
+   (!group.value || group.value === g) && normalize(title+' salle '+room).includes(normalize(query.value.trim())));
+ document.querySelector('output').textContent = rows.length ? rows.length + (rows.length===1?' épreuve':' épreuves') : 'Aucune épreuve trouvée. Essayez une autre matière ou un autre groupe.';
+ document.querySelector('#planning').innerHTML = rows.map(([day,title,g,room,hour]) =>
+   `<article><time datetime="2027-01-${day}"><b>${day}</b>janv.</time>
+   <div><h2>${title}</h2><p>${g} · Salle ${room}</p></div><strong>${hour} – ${hour==='09:00'?'11:00':'16:00'}</strong></article>`).join('');
+}
+document.querySelector('form').oninput = render;
+render();
+</script>
+</html>
